@@ -1,0 +1,169 @@
+<div class="container my-4 dashboard">
+
+    <!-- Top row: cards + quick actions -->
+    <div class="row g-3 align-items-stretch">
+      <div class="col-12"><h3 class="fw-bold mb-2">Dashboard</h3></div>
+
+      <div class="col-6 col-md-3">
+        <div class="card metric rounded-4 shadow-sm h-100">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="icon bg-primary-subtle text-primary rounded-3 d-flex align-items-center justify-content-center">👤</div>
+            <div>
+              <div class="label text-muted">Total Employees</div>
+              <div class="value">{{ totals.employees }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="card metric rounded-4 shadow-sm h-100">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="icon bg-success-subtle text-success rounded-3 d-flex align-items-center justify-content-center">💼</div>
+            <div>
+              <div class="label text-muted">Total Projects</div>
+              <div class="value">{{ totals.projects }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="card metric rounded-4 shadow-sm h-100">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="icon bg-warning-subtle text-warning rounded-3 d-flex align-items-center justify-content-center">🗂️</div>
+            <div>
+              <div class="label text-muted">Assignments</div>
+              <div class="value">{{ totals.assignments }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="card metric rounded-4 shadow-sm h-100">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="icon bg-danger-subtle text-danger rounded-3 d-flex align-items-center justify-content-center">✅</div>
+            <div>
+              <div class="label text-muted">Active Assignments</div>
+              <div class="value">{{ totals.activeAssignments }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick actions -->
+      <div class="col-12">
+        <div class="card rounded-4 shadow-sm quick-actions">
+          <div class="card-body d-flex flex-wrap align-items-center justify-content-between">
+            <h6 class="mb-3 mb-md-0 fw-bold">Quick Actions</h6>
+            <div class="d-flex gap-2">
+              <a routerLink="/employees" class="btn btn-outline-primary rounded-pill px-3">Add Employee</a>
+              <a routerLink="/projects" class="btn btn-outline-success rounded-pill px-3">Add Project</a>
+              <a routerLink="/projects" class="btn btn-outline-secondary rounded-pill px-3">Assign Employee</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Middle row: recent + donut -->
+    <div class="row g-3 mt-1">
+      <!-- Recent Activity -->
+      <div class="col-12 col-lg-6">
+        <div class="card rounded-4 shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3">Recent Activity</h5>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead class="table-light rounded-top">
+                  <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let a of recent">
+                    <td class="fw-semibold">{{ a.name }}</td>
+                    <td>{{ a.type }}</td>
+                    <td>{{ a.date | date:'yyyy-MM-dd' }}</td>
+                  </tr>
+                  <tr *ngIf="!recent.length">
+                    <td colspan="3" class="text-muted text-center py-3">No recent items</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Employees by Department (simple donut) -->
+      <div class="col-12 col-lg-6">
+        <div class="card rounded-4 shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3">Employees by Department</h5>
+
+            <div class="d-flex align-items-center gap-4">
+              <!-- Donut -->
+              <svg width="140" height="140" viewBox="0 0 36 36" class="donut">
+                <circle class="ring" cx="18" cy="18" r="15.9155"></circle>
+
+                <ng-container *ngFor="let seg of donut; let i = index">
+                  <circle class="segment"
+                          [attr.stroke-dasharray]="seg.pct + ' ' + (100 - seg.pct)"
+                          [attr.stroke-dashoffset]="seg.offset"
+                          [attr.style]="'stroke:'+ seg.color"
+                          cx="18" cy="18" r="15.9155"></circle>
+                </ng-container>
+
+                <text x="18" y="20.5" class="donut-text" text-anchor="middle">{{ totals.employees }}</text>
+              </svg>
+
+              <!-- Legend -->
+              <div class="flex-grow-1">
+                <div *ngFor="let seg of donut" class="d-flex align-items-center justify-content-between small mb-1">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="dot" [style.background]=seg.color></span>
+                    <span class="fw-semibold">{{ seg.label }}</span>
+                  </div>
+                  <span class="text-muted">{{ seg.count }}</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom row: projects by month bar chart -->
+    <div class="row g-3 mt-1">
+      <div class="col-12">
+        <div class="card rounded-4 shadow-sm">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3">Projects by Month</h5>
+
+            <ng-container *ngIf="hasBars; else noBars">
+                <div class="bars">
+                  <div *ngFor="let b of bars" class="bar">
+                    <div class="bar-value" *ngIf="b.count > 0">{{ b.count }}</div>
+                    <div class="bar-fill" [style.height.%]="b.percent"></div>
+                    <div class="bar-label">{{ b.label }}</div>
+                  </div>
+                </div>
+                <div class="small text-muted mt-2">Showing last 6 months</div>
+              </ng-container>
+              
+              <ng-template #noBars>
+                <div class="text-muted py-4 text-center">No projects in the last 6 months.</div>
+              </ng-template>
+              
+            
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>

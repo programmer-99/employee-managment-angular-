@@ -1,0 +1,9 @@
+.table thead th {
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+}
+/* keep the vibe consistent */
+.modal-content { border-radius: 1rem; }
+.modal-body .form-select, .modal-body .form-control { border-radius: 999px; }
+
+

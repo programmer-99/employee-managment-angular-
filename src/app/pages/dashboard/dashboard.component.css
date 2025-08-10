@@ -1,0 +1,64 @@
+.dashboard { --card-pad: 1rem; }
+.metric .icon { width: 48px; height: 48px; font-size: 22px; }
+.metric .label { font-size: .85rem; }
+.metric .value { font-size: 1.6rem; font-weight: 700; letter-spacing: .2px; }
+
+.quick-actions .btn { min-width: 9.5rem; }
+
+.table thead tr > *:first-child { border-top-left-radius: 1rem; }
+.table thead tr > *:last-child  { border-top-right-radius: 1rem; }
+
+/* Donut */
+.donut .ring {
+  fill: transparent; stroke: #eef1f6; stroke-width: 3;
+}
+.donut .segment {
+  fill: transparent; stroke-width: 3;
+  transform: rotate(-90deg); transform-origin: center;
+  transition: opacity .2s ease;
+}
+.donut-text { font-size: 4px; font-weight: 700; fill: #111; }
+
+.dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
+
+/* Bars */
+.bars {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    align-items: end;
+    height: 200px;               /* ensure vertical space */
+    padding-top: 8px;
+  }
+  
+  .bar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: end;
+    gap: 8px;
+  }
+  
+  .bar-fill {
+    width: 100%;
+    border-radius: 12px;
+    /* Always visible when non-zero */
+    min-height: 6px;
+    background: linear-gradient(180deg, rgba(13,110,253,.9), rgba(13,110,253,.25));
+    box-shadow: 0 6px 16px rgba(13,110,253,.2);
+  }
+  
+  .bar-label {
+    font-size: .8rem;
+    color: #6c757d;
+  }
+  
+  .bar-value {
+    position: absolute;
+    top: -20px;
+    font-size: .8rem;
+    font-weight: 600;
+    color: #0d6efd;
+  }
+  

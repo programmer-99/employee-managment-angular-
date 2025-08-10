@@ -1,0 +1,15 @@
+.brand-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: linear-gradient(135deg, #0d6efd, #6ea8fe);
+    display: inline-block;
+    box-shadow: 0 0 0 4px rgba(13,110,253,.1);
+  }
+  .navbar .nav-link {
+    border-radius: 999px;
+    padding: .4rem .9rem;
+    transition: background .2s ease;
+  }
+  .navbar .nav-link.active, .navbar .nav-link:hover {
+    background: #f1f5ff;
+    color: #0d6efd;
+  }
